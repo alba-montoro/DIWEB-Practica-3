@@ -1,0 +1,719 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Lexend+Exa:wght@100..900&family=Lexend+Mega:wght@100..900&family=Lexend:wght@100..900&display=swap");
+
+/* Mini Reset */
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p,
+blockquote,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  /* Form components inherit web site font */
+}
+
+/* Custom properties */
+
+:root {
+  --back-color: #eee7db;
+  --front-color: black;
+  --primary: #ff8900;
+  --line: #b4b1aa;
+  --grey: #808080;
+  --star-grey: rgba(0, 0, 0, 0.42);
+  --middle-grey: #5d5c5b;
+  /* reservations and infinite menu */
+  --dark-grey: #2e2e2d;
+  /* footer */
+  --back-grey: #d9d9d9;
+  /* for inputs and shizuku menu */
+
+  --font-display: "Lexend", "Helvetica", sans-serif;
+  /* The others are alternatives */
+
+  --container: 1840px;
+  /* The viewport width */
+  --section-space: clamp(5rem, 8.5vw, 9.5rem);
+  --section-sides: clamp(1.5rem, 10vw, 12rem);
+  --title-space: clamp(1.75rem, 1.667rem + 0.278vw, 2rem);
+  --parragraph-space: clamp(1.2rem, 1.1rem + 0.333vw, 1.5rem);
+
+  /* So it applies only to devices close to mobile */
+  @media (max-width: 640px) {
+    --section-space: clamp(4rem, 16vw, 5.5rem);
+  }
+}
+
+/* ------------------------ ACCESIBILITY ------------------------------ */
+
+/* How texts are selected */
+::selection {
+  background-color: var(--primary);
+  color: var(--front-color);
+}
+
+/* Accesible focus indicator */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  /* [tabindex] any element with tabindex attr */
+  outline: 1px solid var(--primary);
+  /* Outline of form texts */
+  outline-offset: 4px;
+  /* Separate the outline by 4px */
+}
+
+/* ---------------------------------- REGULAR STYLES ------------------------------------ */
+
+/* smooth scrolling */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Always adjust to 100% of the font size */
+  font-family: var(--font-display);
+  background-color: var(--back-color);
+}
+
+body {
+  /* ----- HERO ----- */
+  .site-header {
+    width: 100%;
+    height: 100vh;
+
+    background-image: url(resources/hero/hero.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .header__inner {
+      width: 100%;
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: clamp(1rem, 0.432rem + 1.892vw, 2.75rem);
+      padding-right: clamp(1rem, 0.432rem + 1.892vw, 2.75rem);
+      padding-top: clamp(0.8rem, 0.735rem + 0.216vw, 1rem);
+      padding-bottom: clamp(0.8rem, 0.735rem + 0.216vw, 1rem);
+
+      /* So it stays fixed across the entire website with a blur effect */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+
+      img {
+        width: 55px;
+        height: 55px;
+      }
+
+      .primary-nav__list {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1.75rem;
+
+        a {
+          position: relative;
+          text-decoration: none;
+          color: var(--dark-grey);
+          font-size: clamp(1rem, 0.933rem + 0.222vw, 1.2rem);
+          font-weight: 600;
+          letter-spacing: 0.1rem;
+
+          transition: all 0.3s ease;
+        }
+
+        /* Line that grows from the center when hovering over nav items */
+        a::after {
+          content: "";
+          position: absolute;
+          bottom: -5px;
+          /* slightly below the element */
+          left: 50%;
+          /* start at the center */
+
+          width: 0;
+          /* initially hidden */
+          height: 2px;
+          /* 2px high */
+          background-color: var(--primary);
+
+          transform: translateX(-50%);
+          /* shift horizontally */
+          transition: all 0.3s ease;
+        }
+
+        a:hover::after {
+          width: 80%;
+        }
+
+        a:hover,
+        a:focus-visible {
+          color: var(--primary);
+        }
+      }
+
+      .btn-header {
+        text-decoration: none;
+        display: block;
+        padding: 0.7rem;
+        border-radius: 10px;
+        text-transform: uppercase;
+        font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+        text-align: center;
+
+
+
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--primary);
+        color: var(--back-color);
+
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .btn-header:hover,
+      .btn-header:focus-visible {
+        background-color: rgba(0, 0, 0, 0.586);
+        color: var(--primary);
+      }
+
+      @media screen and (max-width: 768px) {
+        .btn-header {
+          display: none;
+        }
+
+        img {
+          margin-right: 5rem;
+        }
+        
+        justify-content: space-around;
+      }
+    }
+
+    .header__text {
+      width: 100%;
+      display: flex;
+      flex-flow: column wrap;
+      justify-content: center;
+      align-items: center;
+      color: white;
+
+      padding-top: 25rem;
+      text-align: center;
+
+      h1 {
+        font-family: "Lexend Mega";
+        font-size: clamp(4rem, 2.703rem + 4.324vw, 8rem);
+      }
+
+      h2 {
+        font-family: "Lexend Exa";
+        font-size: clamp(1.2rem, 0.807rem + 1.048vw, 1.75rem);
+      }
+
+      h3 {
+        font-family: "Lexend Deca";
+        font-size: clamp(1rem, 0.838rem + 0.541vw, 1.5rem);
+        font-weight: 300;
+
+        margin-top: 0.5rem;
+        max-width: 30ch;
+      }
+    }
+  }
+
+  /* ----- STORY ----- */
+  .section-story {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .story__content {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+
+      .story__text {
+        max-width: 30rem;
+
+        p {
+          margin-bottom: 1rem;
+        }
+      }
+
+      img {
+        width: 100%;
+        max-height: 30rem;
+        object-fit: cover;
+        object-position: center;
+
+        border-radius: 10px;
+      }
+
+      @media screen and (max-width: 900px) {
+        grid-template-columns: 1fr;
+        align-items: center;
+
+        img {
+          max-width: 30rem;
+        }
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      max-width: 670px;
+      margin-bottom: 0;
+      margin-left: auto;
+      margin-right: 0;
+    }
+  }
+
+  /* ----- PHILOSOPHY ----- */
+  .section-philosophy {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    p {
+      width: 100%;
+      margin-bottom: var(--title-space);
+    }
+
+    .philo-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      .item__philo {
+        .subtitle {
+          font-weight: 600;
+          margin-bottom: 1rem;
+
+          transition:
+            transform 0.3s ease-in-out,
+            color 0.3s ease;
+        }
+
+        p:not(.subtitle) {
+          border-top: 1px solid var(--primary);
+          border-bottom: 1px solid var(--primary);
+          padding-block: 1rem;
+          padding-left: 1.5rem;
+        }
+      }
+
+      .item__philo:hover,
+      .item__philo:focus-visible {
+        .subtitle {
+          transform: translateX(5px);
+          color: var(--primary);
+        }
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      max-height: 30rem;
+      object-fit: cover;
+      object-position: center 30%;
+
+      border-radius: 10px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media screen and (max-width: 1600px) {
+      max-width: 900px;
+    }
+  }
+
+  /* ----- ICONIC CREATIONS ----- */
+  .section-creations {
+    width: 100%;
+    gap: 4rem;
+    max-width: 1200px;
+    /* so it keeps the side margin */
+
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .creations__content {
+      margin-top: var(--title-space);
+
+      .dish {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        padding-bottom: 3rem;
+        margin-top: 3rem;
+        gap: 2rem;
+
+        border-bottom: 2px solid var(--line);
+
+        img {
+          width: 100%;
+          height: 20rem;
+          border-radius: 10px;
+          object-fit: cover;
+          object-position: center;
+        }
+
+        .dish__info {
+          .title {
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+          }
+
+          .name {
+            font-size: clamp(1.2rem, 1.1rem + 0.333vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+          }
+
+          p:not(.title):not(.name) {
+            margin-top: 0.75rem;
+            font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+          }
+        }
+      }
+
+      @media screen and (max-width: 800px) {
+        .dish {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .dish:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  /* ----- EXPERIENCE ----- */
+  .section-experience {
+    width: 100%;
+    gap: 4rem;
+    max-width: 1200px;
+    /* so it keeps the side margin */
+
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .desc {
+      max-width: 50ch;
+    }
+
+    .experience__content {
+      margin-top: var(--title-space);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-direction: column;
+
+      gap: 1rem;
+
+      .item__experience {
+        width: 100%;
+        padding: 1.5rem;
+        border-left: 2px solid var(--primary);
+        border-right: 2px solid var(--primary);
+
+        transition: transform 0.3s ease;
+
+        .title {
+          font-weight: 600;
+          margin-bottom: 0.2rem;
+
+          transition: color 0.3s ease;
+        }
+      }
+
+      .item__experience:hover,
+      .item__experience:focus-visible {
+        transform: translateY(-5px);
+
+        .title {
+          color: var(--primary);
+        }
+      }
+    }
+
+    @media screen and (max-width: 1600px) {
+      max-width: 900px;
+    }
+  }
+
+  /* ----- AWARDS AND RECONGNITIONS ----- */
+  .section-recognitions {
+    width: 100%;
+    gap: 4rem;
+    margin-top: var(--section-space);
+    padding-block: 4rem;
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    background-color: var(--grey);
+
+    .intro__recognitions {
+      .eyebrow,
+      .section-title {
+        color: white;
+      }
+    }
+
+    .reco__content {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 1.5rem + 1.667vw, 3.5rem);
+
+      .item__reco {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        text-align: center;
+        color: white;
+
+        .trophy {
+          /* svg */
+          padding: 0.75rem;
+          width: 60px;
+          height: 60px;
+          filter: brightness(0) invert(1);
+          transition:
+            transform 0.3s ease,
+            color 0.3s ease;
+        }
+
+        .title {
+          max-width: 30ch;
+          text-transform: uppercase;
+          font-size: clamp(0.9rem, 0.8rem + 0.333vw, 1.2rem);
+          letter-spacing: 1.2;
+          transition:
+            transform 0.3s ease,
+            color 0.3s ease;
+        }
+
+        .year__reco {
+          margin-top: 0.3rem;
+          margin-bottom: 0.75rem;
+          font-size: clamp(0.7rem, 0.633rem + 0.222vw, 0.9rem);
+          font-weight: 300;
+        }
+
+        p:not(.title):not(.year__reco) {
+          font-weight: 300;
+          max-width: 60ch;
+        }
+      }
+
+      .item__reco:hover,
+      .item__reco:focus-visible {
+        .trophy {
+          transform: translateY(-5px);
+        }
+
+        .title {
+          color: var(--primary);
+        }
+      }
+
+      @media screen and (max-width: 750px) {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+
+        .item__reco {
+          max-width: 80%;
+        }
+      }
+    }
+  }
+
+  /* ----- FOOTER ----- */
+  footer {
+    width: 100%;
+    gap: 4rem;
+    padding: 2rem;
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    background-color: var(--dark-grey);
+
+    color: white;
+
+    .title__footer {
+      .restaurant-name {
+        font-size: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+        font-weight: 500;
+      }
+
+      p:not(.restaurant-name) {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        margin-bottom: 3.5rem;
+      }
+    }
+
+    .options__footer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+      font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+
+      .item__footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding-left: 1rem;
+
+        border-left: 1px solid var(--primary);
+
+        a {
+          text-decoration: none;
+          color: white;
+
+          transition: color 0.3s ease;
+        }
+
+        a:hover,
+        a:focus-visible {
+          color: var(--primary);
+        }
+
+        .head {
+          margin-bottom: 1rem;
+        }
+
+        .footer__list {
+          li a {
+            text-decoration: none;
+            color: white;
+
+            transition: color 0.3s ease;
+          }
+
+          li a:hover,
+          li a:focus-visible {
+            color: var(--primary);
+          }
+
+          li {
+            margin-bottom: 0.75rem;
+            font-weight: 200;
+          }
+        }
+      }
+
+      @media (max-width: 750px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .end__footer {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      font-weight: 300;
+    }
+  }
+}
+
+/* GENERAL: Introduction of subsections */
+.intro {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0;
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05rem;
+    margin-bottom: 0;
+
+    span {
+      color: var(--primary);
+    }
+
+    /* To change the color on HOME */
+    span.reco__title {
+      color: var(--back-color);
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      /* to create the box */
+      width: 1.5rem;
+      height: 1.5px;
+      background: var(--primary);
+    }
+  }
+
+  .section-title {
+    font-weight: 600;
+    margin-top: 0.2rem;
+    margin-bottom: var(--title-space);
+  }
+}

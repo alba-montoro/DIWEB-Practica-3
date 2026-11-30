@@ -1,0 +1,521 @@
+body {
+  /* ----- HERO ----- */
+  .site-header {
+    width: 100%;
+    height: 75vh;
+
+    background-image: url(resources/contact/contact.png);
+    background-position: center 70%;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .header__text {
+      width: 100%;
+      display: flex;
+      flex-flow: column wrap;
+      justify-content: center;
+      align-items: center;
+      color: white;
+
+      padding-top: 15rem;
+      text-align: center;
+
+      h1 {
+        font-family: "Lexend Mega";
+        font-size: clamp(3rem, 2rem + 3.333vw, 6rem);
+      }
+
+      h2 {
+        max-width: 35ch;
+        font-family: "Lexend Exa";
+        font-size: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+      }
+
+      @media (max-width: 780px) {
+        padding-inline: 1.5rem;
+      }
+    }
+  }
+
+  /* LOCATION */
+  .section-location {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .location-container {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: clamp(1.5rem, 0.429rem + 2.857vw, 3rem);
+
+      .location-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        .item-location {
+          padding-bottom: clamp(1rem, 0.643rem + 0.952vw, 1.5rem);
+
+          h4 {
+            margin-bottom: 0.5rem;
+            transition:
+              transform 0.3s ease-in-out,
+              color 0.3s ease;
+          }
+
+          p {
+            margin-bottom: 0.2rem;
+            transition: transform 0.3s ease-in-out;
+          }
+
+          p span {
+            font-weight: 500;
+          }
+        }
+
+        .item-location:not(:nth-last-child(1)) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .item-location:hover,
+        .item-location:focus-visible {
+          h4,
+          p {
+            transform: translateY(-3px);
+          }
+
+          h4 {
+            color: var(--primary);
+          }
+        }
+      }
+
+      .location-img {
+        img {
+          width: 100%;
+          max-height: 30rem;
+
+          width: 100%;
+
+          object-fit: cover;
+          object-position: center;
+
+          border-radius: 10px;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        grid-template-columns: 1fr;
+
+        .location-info {
+          .item-location:nth-child(3) {
+            border-bottom: 1px solid var(--line);
+          }
+        }
+
+        .location-img {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+
+          img {
+            max-width: 40rem;
+            max-height: 20rem;
+            object-position: center 65%;
+          }
+        }
+      }
+    }
+  }
+
+  /* RESERVATIONS */
+  .section-reservations {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .reservations-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.5fr);
+
+      .reservations-info {
+        .item-reservations {
+          display: flex;
+          flex-direction: column;
+          margin-left: clamp(1.5rem, 1.333rem + 0.556vw, 2rem);
+          margin-bottom: clamp(1.5rem, 1.333rem + 0.556vw, 2rem);
+
+          transition: transform 0.3s ease-in-out;
+
+          h4 {
+            margin-bottom: 0.75rem;
+
+            transition: color 0.3s ease;
+          }
+        }
+
+        .item-reservations:hover,
+        .item-reservations:focus-visible {
+          transform: translateX(-5px);
+
+          h4 {
+            color: var(--primary);
+          }
+        }
+
+        .btn-class-contact {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+        }
+      }
+
+      .reservations-img {
+        img {
+          width: 100%;
+          max-height: 30rem;
+
+          width: 100%;
+
+          object-fit: contain;
+          object-position: center;
+
+          border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+          img {
+            display: none;
+          }
+        }
+      }
+
+      @media (max-width: 900px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  /* --- RESERVATIONS AREA --- */
+  .section-reserve {
+    margin-top: var(--section-space);
+    padding-inline: var(--section-space);
+    padding-block: var(--section-space);
+    background-color: var(--middle-grey);
+    color: white;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(3rem, 2rem + 3.333vw, 6rem);
+
+    .reservation-template {
+      .head-title {
+        margin-bottom: 2rem;
+      }
+
+      .template-top {
+        margin-bottom: var(--title-space);
+
+        p {
+          margin-top: 1rem;
+          margin-bottom: 1rem;
+        }
+
+        .buttons-experiences {
+          max-width: 30rem;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 1rem;
+        }
+      }
+
+      .template-bottom {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        .date {
+          p {
+            margin-bottom: 1rem;
+          }
+
+          form {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1rem;
+
+            .guests,
+            .prefered {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+
+              label {
+                display: block;
+                margin-bottom: 0.5rem;
+                margin-right: 0.75rem;
+                font-weight: 300;
+              }
+
+              input {
+                width: 10rem;
+                border-radius: 5px;
+                border: 1px solid white;
+                background-color: var(--back-grey);
+                padding: 0.1rem;
+
+                transition:
+                  border 0.3s ease,
+                  background-color 0.3s ease;
+              }
+
+              input:hover,
+              input:focus-visible {
+                border: 1px solid var(--primary);
+                background-color: rgba(233, 232, 232, 0.584);
+              }
+            }
+          }
+        }
+
+        .time {
+          p {
+            margin-bottom: 1rem;
+          }
+
+          .lunch,
+          .dinner {
+            p {
+              margin-bottom: 0.5rem;
+            }
+          }
+
+          .lunch,
+          .dinner {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 300;
+
+            margin-bottom: 0.5rem;
+          }
+        }
+
+        @media (max-width: 900px) {
+          grid-template-columns: minmax(0, 1fr);
+
+          .date {
+            padding-top: 1rem;
+            border-top: 1px solid var(--grey);
+          }
+
+          .time {
+            margin-top: 1rem;
+            border-top: 1px solid var(--grey);
+            p {
+              margin-top: 1rem;
+            }
+          }
+        }
+      }
+      .menu-preference {
+        width: 100%;
+        margin-top: 1rem;
+        font-weight: 300;
+
+        p {
+          margin-bottom: 0.5rem;
+        }
+
+        button {
+          margin: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+          margin-top: 1rem;
+          padding-top: 1rem;
+          border-top: 1px solid var(--grey);
+        }
+      }
+
+      @media (max-width: 1100px) {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: clamp(3rem, 2rem + 3.333vw, 6rem);
+      }
+
+      @media (max-width: 780px) {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    .reservation-guests {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      border-left: 1px solid var(--line);
+      padding-left: clamp(3rem, 2rem + 3.333vw, 6rem);
+
+      .input-line {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+
+        input {
+          width: clamp(15rem, 10rem + 16.667vw, 30rem);
+          border-radius: 5px;
+          border: 1px solid white;
+          background-color: var(--back-grey);
+          padding: 0.1rem;
+          flex-grow: 1;
+
+          transition:
+            border 0.3s ease,
+            background-color 0.3s ease;
+        }
+
+        input:hover,
+        input:focus-visible {
+          border: 1px solid var(--primary);
+          background-color: rgba(233, 232, 232, 0.584);
+        }
+      }
+
+      label {
+        display: block;
+        margin-top: 1rem;
+      }
+
+      textarea {
+        width: 100%;
+        min-width: 20rem;
+        border-radius: 5px;
+        border: 1px solid white;
+        background-color: var(--back-grey);
+        padding: 0.1rem;
+        min-height: 5rem;
+
+        transition:
+          border 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      textarea:hover,
+      textarea:focus-visible {
+        border: 1px solid var(--primary);
+        background-color: rgba(233, 232, 232, 0.584);
+      }
+
+      button {
+        margin-top: 2rem;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+
+      @media (max-width: 1100px) {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* -- General class styles -- */
+.btn-reserve {
+  width: 100%;
+  max-width: 15rem;
+  padding: 0.5rem;
+  background-color: transparent;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  height: auto;
+  max-height: 3rem;
+
+  transition:
+    color 0.3s ease,
+    border 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-reserve:hover,
+.btn:focus-visible {
+  color: white;
+  border: 1px solid white;
+  transform: scale(1.01);
+}
+
+.head-title {
+  font-size: clamp(1.25rem, 1.167rem + 0.278vw, 1.5rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+label {
+  margin-bottom: 0.5rem;
+  margin-right: 0.75rem;
+}
+
+.btn-hero {
+  text-align: center;
+  text-decoration: none;
+  margin-top: 1.5rem;
+  display: block;
+  padding: 0.7rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
+
+  width: 100%;
+  max-width: 15rem;
+  padding: 0.5rem;
+  height: auto;
+  max-height: 3rem;
+
+  background-color: transparent;
+  border: 1px solid var(--back-color);
+  color: var(--back-color);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border 0.3s ease;
+}
+
+.btn-hero:hover,
+.btn-hero:focus-visible {
+  background-color: var(--dark-grey);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-reservation {
+  border: 1px solid var(--dark-grey);
+  color: var(--dark-grey);
+}

@@ -1,0 +1,683 @@
+body {
+  /* ----- HERO ----- */
+  .site-header {
+    width: 100%;
+    height: 75vh;
+
+    background-image: url(resources/menu/menu.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    .header__text {
+      width: 100%;
+      display: flex;
+      flex-flow: column wrap;
+      justify-content: center;
+      align-items: center;
+      color: white;
+
+      padding-top: 15rem;
+      text-align: center;
+
+      h1 {
+        font-family: "Lexend Mega";
+        font-size: clamp(3rem, 2rem + 3.333vw, 6rem);
+      }
+
+      h2 {
+        max-width: 35ch;
+        font-family: "Lexend Exa";
+        font-size: clamp(1rem, 0.833rem + 0.556vw, 1.5rem);
+      }
+
+      @media (max-width: 780px) {
+        padding-inline: 1.5rem;
+      }
+    }
+  }
+
+  /* OUR CRAFT */
+  .section-craft {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .craft-left {
+      p:not(.eyebrow) {
+        margin-bottom: 2.5rem;
+      }
+
+      img {
+        width: 100%;
+        max-height: 30rem;
+        object-fit: cover;
+        object-position: center;
+
+        border-radius: 10px;
+      }
+    }
+
+    .craft-right {
+      .item-craft {
+        padding-block: 1.2rem;
+        margin-top: clamp(1.25rem, 1rem + 0.833vw, 2rem);
+        border-bottom: 1px solid var(--primary);
+        border-top: 1px solid var(--primary);
+        cursor: pointer;
+
+        transition: transform 0.3s ease;
+
+        .provider {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+
+          transition: color 0.3s ease;
+        }
+      }
+
+      .item-craft:hover,
+      .item-craft:focus-visible {
+        transform: translateY(-5px);
+
+        .provider {
+          color: var(--primary);
+        }
+      }
+    }
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  /* TASTING MENUS */
+  .section-menus {
+    .menus-top {
+      width: 100%;
+      gap: 4rem;
+
+      max-width: 1200px;
+      /* I have a lot of margin on the sides */
+      margin-top: var(--section-space);
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: var(--title-space);
+
+      padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+      p:not(.eyebrow) {
+        max-width: 60ch;
+      }
+    }
+
+    .menus {
+      width: 100%;
+      gap: 6rem;
+      padding-inline: 2rem;
+
+      display: flex;
+      flex-flow: row wrap;
+      justify-content: center;
+      align-items: flex-start;
+
+      .menu {
+        width: 100%;
+        border: 2px solid white;
+        min-height: 45rem;
+        max-width: 35rem;
+        padding-block: 1.5rem;
+        padding-inline: 3rem;
+        border-radius: 10px;
+
+        display: flex;
+        flex-direction: column;
+
+        transition:
+          transform 0.3s ease,
+          border 0.3s ease;
+
+        .menu-title {
+          text-align: center;
+
+          h2 {
+            color: var(--primary);
+          }
+
+          h4 {
+            font-weight: 500;
+            margin-top: 0;
+          }
+        }
+
+        .menu-dishes {
+          .list-menu li {
+            list-style-type: circle;
+            font-weight: 500;
+            font-size: 0.85rem;
+
+            .dish-desc {
+              display: block;
+              /* because the span is inline */
+              font-weight: 300;
+              margin-bottom: 0.5rem;
+            }
+          }
+        }
+
+        .menu-price {
+          margin-top: auto;
+          align-self: flex-end;
+
+          transition: color 0.3s ease;
+        }
+      }
+
+      .menu:hover,
+      .menu:focus-visible {
+        transform: translateY(-5px);
+        border: 2px solid var(--primary);
+
+        .menu-price {
+          color: var(--primary);
+        }
+      }
+
+      /* I put them in subclasses because they share styles but are not identical */
+      .menu__shizuku {
+        background-color: var(--back-grey);
+
+        h4 {
+          color: var(--dark-grey);
+        }
+      }
+
+      .menu__infinite {
+        background-color: var(--dark-grey);
+
+        h4 {
+          color: var(--grey);
+        }
+
+        .list-menu li {
+          color: rgb(238, 238, 238);
+        }
+
+        .menu-price {
+          color: rgb(238, 238, 238);
+        }
+      }
+
+      @media (max-width: 900px) {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+
+  /* ALLERGENS */
+  .section-allergens {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--title-space);
+
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    .allergens-container {
+      margin-top: 3rem;
+
+      h4 {
+        margin-bottom: 1rem;
+      }
+
+      .allergen-subtitle {
+        margin-bottom: 3rem;
+      }
+
+      p {
+        max-width: 80ch;
+      }
+
+      .allergens {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+
+        .item-allergen {
+          border-top: 1.5px solid var(--primary);
+          border-bottom: 1.5px solid var(--primary);
+          padding: 0.75rem;
+          font-weight: 500;
+          cursor: pointer;
+
+          transition:
+            color 0.3s ease,
+            transform 0.3s ease-in-out;
+        }
+
+        .item-allergen:hover,
+        .item-allergen:focus-visible {
+          color: var(--primary);
+          transform: translateY(3px);
+        }
+
+        @media (max-width: 900px) {
+          .item-allergen {
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      .pre-list {
+        margin-top: 3rem;
+      }
+
+      .allergens-list {
+        margin-top: 2rem;
+        list-style-type: circle;
+        max-width: 1100px;
+
+        li span {
+          font-weight: 500;
+          color: var(--primary);
+        }
+
+        li {
+          margin-bottom: 1rem;
+        }
+      }
+    }
+    @media (max-width: 1100px) {
+      max-width: 900px;
+    }
+  }
+
+  /* DUAL HARMONIES */
+  .section-dual {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--title-space);
+
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    .dual-container {
+      .dual-wine {
+        display: grid;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+        gap: clamp(1rem, 0.667rem + 1.111vw, 2rem);
+        margin-bottom: var(--parragraph-space);
+
+        img {
+          width: 100%;
+          max-height: 30rem;
+          object-fit: cover;
+          object-position: center;
+
+          border-radius: 10px;
+        }
+
+        .dual-text {
+          max-width: 200ch;
+
+          transition: transform 0.3s ease-in-out;
+
+          h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+
+            transition: color 0.3s ease;
+          }
+        }
+
+        .dual-text:hover,
+        .dual-text:focus-visible {
+          transform: translateY(-4px);
+
+          h4 {
+            color: var(--primary);
+          }
+        }
+      }
+
+      .dual-tea {
+        display: grid;
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+        gap: clamp(1rem, 0.667rem + 1.111vw, 2rem);
+        margin-bottom: var(--parragraph-space);
+
+        img {
+          width: 100%;
+          max-height: 30rem;
+          object-fit: cover;
+          object-position: center;
+
+          border-radius: 10px;
+        }
+
+        .dual-text {
+          max-width: 200ch;
+
+          transition: transform 0.3s ease-in-out;
+
+          h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+
+            transition: color 0.3s ease;
+          }
+        }
+
+        .dual-text:hover,
+        .dual-text:focus-visible {
+          transform: translateY(-4px);
+
+          h4 {
+            color: var(--primary);
+          }
+        }
+      }
+
+      @media (max-width: 900px) {
+        .dual-wine,
+        .dual-tea {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: 20rem auto;
+
+          img {
+            max-height: 20rem;
+          }
+        }
+
+        .dual-tea {
+          img {
+            object-position: center 95%;
+          }
+
+          h4:nth-child(1) {
+            margin-top: 0;
+          }
+        }
+      }
+    }
+  }
+
+  /* VOICES AT THE TABLE */
+  .section-reflections {
+    width: 100%;
+    gap: 4rem;
+
+    max-width: 1200px;
+    /* I have a lot of margin on the sides */
+    margin-top: var(--section-space);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--section-space);
+
+    padding-inline: clamp(3rem, 2.333rem + 2.222vw, 5rem);
+
+    .reflections {
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: var(--parragraph-space);
+
+      .item-reflection {
+        border: 1px solid white;
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+        background-color: var(--back-grey);
+        border-radius: 10px;
+        cursor: pointer;
+
+        transition:
+          transform 0.4s ease,
+          border 0.3s ease,
+          color 0.3s ease,
+          background-color 0.3s ease;
+
+        .comment {
+          margin-bottom: 0.5rem;
+        }
+
+        .author {
+          font-size: 0.8rem;
+          font-weight: 600;
+          margin-top: auto;
+          align-self: flex-end;
+        }
+      }
+
+      .item-reflection:hover,
+      .item-reflection:focus-visible {
+        border: 1px solid var(--primary);
+        transform: translateY(-3px);
+        background-color: var(--middle-grey);
+        color: white;
+      }
+    }
+
+    .photos-reflection {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+
+      .img-ref-container {
+        max-height: 30rem;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+
+        transition: transform 0.3s ease-in-out;
+      }
+
+      figcaption {
+        margin-top: 0.3rem;
+        font-size: 0.75rem;
+      }
+
+      img:hover,
+      img:focus-visible {
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 900px) {
+        grid-template-columns: minmax(0, 1fr);
+
+        .img-ref-container {
+          height: 20rem;
+        }
+
+        img {
+          object-position: center 100%;
+        }
+      }
+    }
+  }
+
+  /* ----- FOOTER ----- */
+  footer {
+    width: 100%;
+    gap: 4rem;
+    padding: 2rem;
+    padding-inline: clamp(4rem, 3.333rem + 2.222vw, 6rem);
+
+    background-color: var(--dark-grey);
+
+    color: white;
+
+    .title__footer {
+      .restaurant-name {
+        font-size: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+        font-weight: 500;
+      }
+
+      p:not(.restaurant-name) {
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        margin-bottom: 3.5rem;
+      }
+    }
+
+    .options__footer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(1.5rem, 1.167rem + 1.111vw, 2.5rem);
+      font-size: clamp(0.8rem, 0.733rem + 0.222vw, 1rem);
+
+      .item__footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding-left: 1rem;
+
+        border-left: 1px solid var(--primary);
+
+        .head {
+          margin-bottom: 1rem;
+        }
+
+        .footer__list {
+          li a {
+            text-decoration: none;
+            color: white;
+
+            transition: color 0.3s ease;
+          }
+
+          li a:hover,
+          li a:focus-visible {
+            color: var(--primary);
+          }
+
+          li {
+            margin-bottom: 0.75rem;
+            font-weight: 200;
+          }
+        }
+      }
+
+      @media (max-width: 750px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .end__footer {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      font-weight: 300;
+    }
+  }
+}
+
+/* GENERAL: Introduction of subsections */
+.intro {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0;
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05rem;
+    margin-bottom: 0;
+
+    span {
+      color: var(--primary);
+    }
+
+    /* To change the color on HOME */
+    span.reco__title {
+      color: var(--back-color);
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      /* to create the box */
+      width: 1.5rem;
+      height: 1.5px;
+      background: var(--primary);
+    }
+  }
+
+  .section-title {
+    font-weight: 600;
+    margin-top: 0.2rem;
+    margin-bottom: var(--title-space);
+  }
+}
+
+/* General class for the hero button */
+.btn-hero {
+  text-decoration: none;
+  margin-top: 1.5rem;
+  display: block;
+  padding: 0.7rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+  font-size: 1rem;
+
+  width: 100%;
+  max-width: 15rem;
+  padding: 0.5rem;
+  height: auto;
+  max-height: 3rem;
+
+  background-color: transparent;
+  border: 1px solid var(--back-color);
+  color: var(--back-color);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border 0.3s ease;
+}
+
+.btn-hero:hover,
+.btn-hero:focus-visible {
+  background-color: var(--dark-grey);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
